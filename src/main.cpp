@@ -1,3 +1,5 @@
+// currently use for testing
+
 #include <iostream>
 #include "tokenizer.h"
 #include <string>
@@ -6,10 +8,5 @@
 using namespace std; 
 
 int main() {
-	Tokenizer tokenizer;
-	vector<string> split = tokenizer.tokenize("Hello World, I love C++");
 
-	for (string i : split) {
-		cout << i << "\n";
-	}
 }
