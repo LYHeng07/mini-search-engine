@@ -63,7 +63,7 @@ mini-search-engine/
 ### Prerequisites
 
 - Visual Studio 2022 with C++ development tools
-- Python 3.x
+- Python 3.14
 - Git
 
 ### Installation
