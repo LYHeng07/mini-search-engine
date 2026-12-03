@@ -71,7 +71,7 @@ mini-search-engine/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/mini-search-engine.git
+git clone https://github.com/lyheng07/mini-search-engine.git
 ```
 
 2. Navigate to the project directory:
