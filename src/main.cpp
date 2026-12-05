@@ -1,13 +1,17 @@
 // currently use for testing
 
 #include <iostream>
-#include "document.h"
+#include "filereader.h"
 #include <string>
 #include <vector>
 
 using namespace std; 
 
 int main() {
-	Document doc1(0001, "doc1.txt", "Ilovve c++");
-	cout << doc1.getID() << doc1.getName() << doc1.getText();
+	vector<Document> content =  Filereader::f_reader("C:/Users/user/Downloads/test_docs/test_docs");
+	for (const auto& i : content) {
+		cout << i.getID() << " " << i.getName() << " " << i.getText() << endl;
+	}
+
+	return 0;
 }

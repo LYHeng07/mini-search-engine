@@ -1,0 +1,3 @@
+C++ is a powerful general-purpose programming language.
+It supports procedural, object-oriented, and generic programming.
+Standard libraries like fstream and filesystem make file handling much easier.
