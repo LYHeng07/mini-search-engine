@@ -8,7 +8,7 @@
 using namespace std; 
 
 int main() {
-	vector<Document> content =  Filereader::f_reader("C:/Users/user/Downloads/test_docs/test_docs");
+	vector<Document> content =  Filereader::f_reader("/test");
 	for (const auto& i : content) {
 		cout << i.getID() << " " << i.getName() << " " << i.getText() << endl;
 	}
