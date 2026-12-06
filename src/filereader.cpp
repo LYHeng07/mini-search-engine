@@ -21,7 +21,7 @@ vector<Document> Filereader::f_reader(const string& path) {
 				string content;
 				string line;
 				while (getline(f, line)) { //input from file
-					content += line;
+					content += line + " ";
 				}
 				documents.push_back(Document(doc_id, file.path().filename().string(), content)); // or emplace_back() (allow push_back by automatically create an object)
 				doc_id++;

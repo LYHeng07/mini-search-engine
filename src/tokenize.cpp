@@ -22,7 +22,7 @@ vector<string> Tokenizer::tokenize(const string& text) {
 		// filter the word into word that only include letter,number and punctuation
 		for (char i : word) {
 			if (isalnum(i) || ispunct(i)) {
-				after += i; 
+				after += tolower(i); 
 			}
 		}
 		// push the word into list

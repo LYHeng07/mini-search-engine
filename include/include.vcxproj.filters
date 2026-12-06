@@ -24,5 +24,8 @@
     <ClInclude Include="filereader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="inverted_text.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

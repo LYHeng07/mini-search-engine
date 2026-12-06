@@ -2,3 +2,4 @@ FileReader Test Document #2
 Testing multiple lines, punctuation, and numbers: 123, 456, 789!
 Does your Document class store all of this text properly?
 Let's check: spaces,   tabs	and newlines.
+file
