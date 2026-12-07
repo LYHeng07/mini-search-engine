@@ -1,4 +1,4 @@
-#include "inverted_index.h"
+#include "inverted_text.h"
 #include <string>
 #include <vector>
 #include <unordered_set>
@@ -44,6 +44,7 @@ vector<int> inlist(const string& text){
 			for (const auto& j : ranks) {
 				if (record < j.second) {
 					ranks.insert(ranks.begin() + i, { key,rec }); // find the index of j
+					// to be continue
 				}
 			}
 		}
