@@ -1,4 +1,4 @@
-#include "inverted_text.h"
+#include "inverted_index.h"
 #include <string>
 #include <vector>
 #include <unordered_set>
