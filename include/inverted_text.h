@@ -7,6 +7,9 @@ class Inverter {
 private:
 	std::unordered_map<std::string, std::vector<int>> index;
 public:
+	Inverter() = default;
+	Inverter(const std::unordered_map<std::string, std::vector<int>>& map);
+	std::unordered_map<std::string, std::vector<int>> getMap() const;
 	void Searchmap(int doc_id, const std::vector<std::string>& text);
 	std::vector<int> search(const std::string& text);
 };
