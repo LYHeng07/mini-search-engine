@@ -3,7 +3,17 @@
 #include <vector>
 #include <unordered_set>
 #include <cstring>
+#include <iostream>
+#include <algorithm>
 using namespace std;
+
+Inverter::Inverter(const unordered_map<string, vector<int>>& map) {
+	index = map;
+}
+
+unordered_map<string, vector<int>> Inverter::getMap() const {
+	return index;
+}
 
 void Inverter::Searchmap(int doc_id, const vector<string>& text) {
 	unordered_set<string> unique; // create a set to store text
@@ -15,57 +25,53 @@ void Inverter::Searchmap(int doc_id, const vector<string>& text) {
 	}
 }
 
-Inverter::Inverter(const std::unordered_map<std::string, std::vector<int>>& map) {
-	index = map;
-}
-
-unordered_map<string, vector<int>> Inverter::getMap() const {
-	return index;
-}
-
-vector<int> inlist(const string& text){
-	Inverter inv;
-	int record = 0;
+vector<pair<string, int>> Inverter::inlist(const string& text){
 	vector<pair<string,int>> ranks;
-	unordered_map<string, vector<int>> map = inv.getMap();
+	unordered_map<string, vector<int>> map = getMap();
 	for (const auto& p : map) {
 		int rec = 0;
-		string key = p.first;
-		for (int i = 0; i < key.length(); i++) {
+		string key = p.first;;
+		for (int i = 0; i < min(text.length(), key.length()); i++) {
 			if (text[i] == key[i]) {
 				rec += 1;
-				record += 1;
 			}
 		}
-		if (ranks.empty()) {
+		if (rec == key.length()) {
+			return { { key,rec } };
+		}
+		if ((ranks.empty() || rec >= ranks.back().second) && rec !=0) {
 			ranks.push_back({ key,rec });
 		}
 		else {
-			for (const auto& j : ranks) {
-				if (record < j.second) {
-					ranks.insert(ranks.begin() + i, { key,rec }); // find the index of j
-					// to be continue
+			for (int j = 0; j < ranks.size(); j++) {
+				if (rec < ranks[j].second && rec !=0) {
+					ranks.insert(ranks.begin() + j, { key,rec }); 
+					break;
 				}
 			}
 		}
 	}
-	if (record == 0) {
+	if (ranks.empty()) {
 		return {};
 	}
 	else {
-		
+		return ranks;
 	}
 }
 
-
-vector<int> Inverter::search(const string& text) {
-	/*
-	if (index.find(text) == index.end()) {
+vector<pair<string, vector<int>>> Inverter::search(const string& text) {
+	vector<pair<string, int>> result = inlist(text);
+	vector<pair<string, vector<int>>> fresult;
+	if (result.empty()) {
 		return {};
 	}
-	else {
-		return index[text];
+	else if (result.size() == 1 && result[0].first == text) {
+		return { {result.back().first,index[text]} };
 	}
-	*/
-	
+	else {
+		for (const auto& res : result) {
+			fresult.push_back({res.first,index[res.first]});
+		}
+		return fresult;
+	}
 }

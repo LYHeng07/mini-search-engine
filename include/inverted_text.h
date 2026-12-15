@@ -11,5 +11,6 @@ public:
 	Inverter(const std::unordered_map<std::string, std::vector<int>>& map);
 	std::unordered_map<std::string, std::vector<int>> getMap() const;
 	void Searchmap(int doc_id, const std::vector<std::string>& text);
-	std::vector<int> search(const std::string& text);
+	std::vector<std::pair<std::string, int>> inlist(const std::string& text);
+	std::vector < std::pair<std::string, std::vector<int>>> search(const std::string& text);
 };
