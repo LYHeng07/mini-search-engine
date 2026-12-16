@@ -137,6 +137,9 @@
     <ClCompile Include="main.cpp">
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Users\user\Important\mini-search-engine\include"</AdditionalIncludeDirectories>
     </ClCompile>
+    <ClCompile Include="ranking.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Users\user\Important\mini-search-engine\include"</AdditionalIncludeDirectories>
+    </ClCompile>
     <ClCompile Include="tokenize.cpp">
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Users\user\Important\mini-search-engine\include"</AdditionalIncludeDirectories>
     </ClCompile>

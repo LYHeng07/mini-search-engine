@@ -59,8 +59,8 @@ vector<pair<string, int>> Inverter::inlist(const string& text){
 	}
 }
 
-vector<pair<string, vector<int>>> Inverter::search(const string& text) {
-	vector<pair<string, int>> result = inlist(text);
+vector<pair<string, vector<int>>> Inverter::search(const vector<string>& text) {
+	/*vector<pair<string, int>> result = inlist(text);
 	vector<pair<string, vector<int>>> fresult;
 	if (result.empty()) {
 		return {};
@@ -72,6 +72,27 @@ vector<pair<string, vector<int>>> Inverter::search(const string& text) {
 		for (const auto& res : result) {
 			fresult.push_back({res.first,index[res.first]});
 		}
+		return fresult;
+	}*/
+	vector<pair<string, vector<int>>> fresult;
+	vector<pair<string, vector<int>>> corres;
+	for (const auto& term : text) {
+		vector<pair<string, int>> result = inlist(term);
+		if (result.empty()) {
+			continue;
+		}
+		else if (result.size() == 1 && result[0].first == term) {
+			corres.push_back({result[0].first,index[result[0].first]});
+		}
+		for (const auto& res : result) {
+			fresult.push_back({ res.first,index[res.first] });
+		}
+	}
+	if (corres.size() == text.size()) {
+		corres.insert(corres.begin() + 0, { "match", {0} });
+		return corres;
+	}
+	else {
 		return fresult;
 	}
 }
