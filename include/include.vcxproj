@@ -126,6 +126,7 @@
     <ClInclude Include="document.h" />
     <ClInclude Include="filereader.h" />
     <ClInclude Include="inverted_text.h" />
+    <ClInclude Include="search_ranking.h" />
     <ClInclude Include="tokenizer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

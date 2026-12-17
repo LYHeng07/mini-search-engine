@@ -8,9 +8,12 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <fstream>
+#include <chrono>
 #include "search_ranking.h"
 
 using namespace std; 
+using namespace chrono;
 
 int main() {
 	Tokenizer tkn;
@@ -21,7 +24,7 @@ int main() {
 	vector<pair<string, vector<int>>> getresult;
 	unordered_map<int, string>  doc_id_name ;
 	unordered_map<string, vector<string>>  doc_name_context;;
-	vector<Document> document = Filereader::f_reader(R"(/test)");
+	vector<Document> document = Filereader::f_reader(R"(test_docs)");
 	for (const Document& i : document) {
 		vector<string> content = tkn.tokenize(i.getText());
 		inv.Searchmap(i.getID(), content);
@@ -31,9 +34,9 @@ int main() {
 	int n;
 	do {
 		cout << "Enter a Word:" << endl;
-		cin.ignore();
 		string enter_word;
 		getline(cin, enter_word);
+		auto start_time = high_resolution_clock::now();
 		vector<string> word = tkn.tokenize(enter_word);
 		getresult = inv.search(word);
 		if (getresult.empty()) {
@@ -71,8 +74,19 @@ int main() {
 				cout << "]\n";
 			}
 		}
+		auto end_time = high_resolution_clock::now();
+		auto process_time = duration<double, milli>(end_time - start_time).count();
+		ofstream f(R"(search_performance.csv)", ios::app);
+		if (!f.is_open()) {
+			cerr << "CSV File Can't Open";
+		}
+		else {
+			f  << word.size() << "," << process_time << endl;
+		}
+		f.close();
 		cout << "\nEnter 1 to continue or other to quit";
 		cin >> n;
+		cin.ignore();
 	} while (n == 1);
 
 	return 0;
