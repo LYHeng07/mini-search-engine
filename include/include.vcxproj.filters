@@ -30,5 +30,8 @@
     <ClInclude Include="search_ranking.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="benchmark_rec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

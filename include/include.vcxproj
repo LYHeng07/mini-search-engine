@@ -123,6 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="benchmark_rec.h" />
     <ClInclude Include="document.h" />
     <ClInclude Include="filereader.h" />
     <ClInclude Include="inverted_text.h" />

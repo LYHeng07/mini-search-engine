@@ -25,6 +25,8 @@ formula : ln( (total_doc + 1) / (DF + 1) ) + 1
 TF-IDF/TFIDF = TF * IDF
 */
 
+
+
 int rankalgo::CalTF(const string& term, const vector<string>& context) {
 	int tf = 0;
 	for (const auto& p : context) {
