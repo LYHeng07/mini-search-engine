@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 def plot_time(direction):
-    data = pd.read_csv(r"C:\Users\user\Important\mini-search-engine\data\benchmark\search_performance.csv")
+    data = pd.read_csv(r"search_performance.csv")
 
     avg_data = data.groupby("Words", as_index = False)["SearchTime"].mean()
     w_num = avg_data["Words"].astype(str)
@@ -16,7 +16,7 @@ def plot_time(direction):
     direction.set_title("Search Performance")
 
 def plot_tf(direction):
-    data = pd.read_csv(r"C:\Users\user\Important\mini-search-engine\data\benchmark\wordfrequency.csv")
+    data = pd.read_csv(r"wordfrequency.csv")
 
     term = data["Word"]
     freq = data["Frequency"]
@@ -30,7 +30,17 @@ def plot_tf(direction):
 
 if __name__ == "__main__":
     fig, (left,right) = plt.subplots(1,2,figsize = (11,4))
-
+    """
+    subplots[
+        [left,right]
+    ]
+    if 2x2
+    fig,(leftup,rightup),(leftdown,rightdown) =plt.subplots(2,2)
+    subplots[
+        [leftup,rightup]
+        [leftdown,rightdown]
+    ]
+    """
     plot_time(left)
     plot_tf(right)
 

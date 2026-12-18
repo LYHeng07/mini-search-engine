@@ -5,7 +5,7 @@
 using namespace std;
 
 string Record::plot_time(const int& word_size, const double& time) {
-	ofstream f(R"(C:\Users\user\Important\mini-search-engine\data\benchmark\search_performance.csv)", ios::app | ios::ate);
+	ofstream f(R"(data\benchmark\search_performance.csv)", ios::app | ios::ate);
 	if (!f.is_open()) {
 		return "CSV FILE CAN'T OPEN";
 	}
@@ -20,7 +20,7 @@ string Record::plot_time(const int& word_size, const double& time) {
 }
 
 string Record::plot_wordfreq(unordered_map<string, int> termfreq) {
-	ofstream f(R"(C:\Users\user\Important\mini-search-engine\data\benchmark\wordfrequency.csv)");
+	ofstream f(R"(data\benchmark\wordfrequency.csv)");
 	if (!f.is_open()) {
 		return "CSV FILE CAN'T OPEN";
 	}

@@ -26,7 +26,7 @@ int main() {
 	Result getresult;
 	unordered_map<int, string>  doc_id_name ;
 	unordered_map<string, vector<string>>  doc_name_context;;
-	vector<Document> document = Filereader::f_reader(R"(C:\Users\user\Important\mini-search-engine\data\test_docs)");
+	vector<Document> document = Filereader::f_reader(R"(data\test_docs)");
 	for (const Document& i : document) {
 		vector<string> content = tkn.tokenize(i.getText());
 		inv.Searchmap(i.getID(), content);
