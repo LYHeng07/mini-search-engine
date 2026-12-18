@@ -26,7 +26,7 @@ int main() {
 	Result getresult;
 	unordered_map<int, string>  doc_id_name ;
 	unordered_map<string, vector<string>>  doc_name_context;;
-	vector<Document> document = Filereader::f_reader(R"(test_docs)");
+	vector<Document> document = Filereader::f_reader(R"(C:\Users\user\Important\mini-search-engine\data\test_docs)");
 	for (const Document& i : document) {
 		vector<string> content = tkn.tokenize(i.getText());
 		inv.Searchmap(i.getID(), content);
@@ -71,7 +71,9 @@ int main() {
 		auto end_time = high_resolution_clock::now();
 		auto process_time = duration<double, milli>(end_time - start_time).count();
 		string plot_time = save.plot_time(static_cast<int>(word.size()), process_time);
+		string plot_tf = save.plot_wordfreq(rnk.getTF());
 		cout << plot_time << endl;
+		cout << plot_tf << endl;
 		cout << "\nEnter 1 to continue or other to quit";
 		cin >> n;
 		cin.ignore();

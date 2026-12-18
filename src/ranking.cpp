@@ -15,6 +15,7 @@ Result : File 2
 #include <algorithm>
 #include <utility>
 #include "inverted_text.h"
+#include <unordered_set>
 using namespace std;
 
 /*
@@ -25,6 +26,9 @@ formula : ln( (total_doc + 1) / (DF + 1) ) + 1
 TF-IDF/TFIDF = TF * IDF
 */
 
+unordered_map<string, int> rankalgo::getTF() const {
+	return termfreq;
+}
 
 
 int rankalgo::CalTF(const string& term, const vector<string>& context) {
@@ -45,6 +49,7 @@ double rankalgo::CalIDF(const int& df, const int& size) {
 
 vector<pair<string, double>> rankalgo::TF_IDF(const vector<string>& term, const unordered_map<string, vector<string>>& doc, const unordered_map<string,vector<int>>& map) {
 	tf_idf.clear();
+	int total_freq = 0;
 	for (const auto& word : term) {
 		for (const auto& p : doc) {
 			int tf = 0;
@@ -63,8 +68,12 @@ vector<pair<string, double>> rankalgo::TF_IDF(const vector<string>& term, const 
 			vector<string> context = p.second;
 			tf = CalTF(word,context);
 			idf = CalIDF(df, size);
+			total_freq += tf;
 			tfidf = tf * idf;
 			tf_idf[p.first] += tfidf;
+		}
+		if (unique.insert(word).second) {
+			termfreq[word] = total_freq;
 		}
 	}
 	vector<pair<string, double>> sorted_tfidf(tf_idf.begin(), tf_idf.end());
