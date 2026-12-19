@@ -37,19 +37,19 @@ mini-search-engine/
 ├── cpp/
 │   ├── include/
 │   ├── src/
-│   └── SearchEngine.sln
 │
 ├── python/
 │   ├── app.py
-│   ├── engine_bridge.py
-│   ├── benchmark.py
+│   ├── stats.py
 │   └── visualize.py
 │
 ├── data/
-│   └── documents/
+│   ├──benchmarks/
+|   └──docs/
 │
-├── index/
-├── benchmarks/
+├── frontend/
+│   ├──index/
+|
 ├── tests/
 │
 ├── README.md
@@ -122,13 +122,13 @@ Benchmarking will be used to evaluate:
 
 - [x] Basic tokenizer
 - [x] Basic inverted index
-- [ ] Document loading and management
-- [ ] Keyword search
-- [ ] TF-IDF ranking
+- [x] Document loading and management
+- [x] Keyword search
+- [x] TF-IDF ranking
 - [ ] BM25 ranking
 - [ ] Python integration
 - [ ] Web-based search interface
-- [ ] Benchmarking and visualization
+- [x] Benchmarking and visualization
 - [ ] Unit testing and optimization
 
 ## Learning Objectives
