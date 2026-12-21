@@ -4,8 +4,26 @@
 
 using namespace std;
 
-string Record::plot_time(const int& word_size, const double& time) {
-	ofstream f(R"(data\benchmark\search_performance.csv)", ios::app | ios::ate);
+static string csv_escape(const string& field) {
+	if (field.find_first_of(",\"\n\r") == string::npos) {
+		return field;
+	}
+	string out = "\"";
+	for (char c : field) {
+		if (c == '"') {
+			out += "\"\"";
+		}
+		else {
+			out += c;
+		}
+	}
+	out += "\"";
+	return out;
+}
+
+string Record::plot_time(const int& word_size, const double& time, const std::string& path) {
+	string filepath = path + "/search_performance.csv";
+	ofstream f(filepath, ios::app | ios::ate);
 	if (!f.is_open()) {
 		return "CSV FILE CAN'T OPEN";
 	}
@@ -19,14 +37,20 @@ string Record::plot_time(const int& word_size, const double& time) {
 	return "Plot time file successfully saved";
 }
 
-string Record::plot_wordfreq(unordered_map<string, int> termfreq) {
-	ofstream f(R"(data\benchmark\wordfrequency.csv)");
+string Record::plot_wordfreq(unordered_map<string, int> termfreq, const std::string& path) {
+	string filepath = path + "/wordfrequency.csv";
+	ofstream f(filepath);
 	if (!f.is_open()) {
 		return "CSV FILE CAN'T OPEN";
 	}
 	f << "Word,Frequency\n";
 	for (const auto& tf:termfreq) {
-		f << tf.first << "," << tf.second << endl;
+		if (!tf.first.empty() && tf.first.back() == ',') {
+			f << tf.first << tf.second << endl;
+		}
+		else {
+			f << csv_escape(tf.first) << "," << tf.second << endl;
+		}
 	}
 	f.close();
 	return "Plot word frequency file successfully saved";

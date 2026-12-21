@@ -12,11 +12,16 @@
 #include <chrono>
 #include "benchmark_rec.h"
 #include "search_ranking.h"
+#include <filesystem>
 
 using namespace std; 
 using namespace chrono;
+namespace fs = filesystem;
 
 int main() {
+	fs::path dir = fs::current_path().parent_path();
+	fs::path docs_path = dir / "data" / "docs";
+	fs::path bm_path = dir / "data" / "benchmark";
 	Record save;
 	Tokenizer tkn;
 	Inverter inv;
@@ -26,7 +31,7 @@ int main() {
 	Result getresult;
 	unordered_map<int, string>  doc_id_name ;
 	unordered_map<string, vector<string>>  doc_name_context;;
-	vector<Document> document = Filereader::f_reader(R"(data\test_docs)");
+	vector<Document> document = Filereader::f_reader(docs_path.string());
 	for (const Document& i : document) {
 		vector<string> content = tkn.tokenize(i.getText());
 		inv.Searchmap(i.getID(), content);
@@ -70,8 +75,8 @@ int main() {
 		}
 		auto end_time = high_resolution_clock::now();
 		auto process_time = duration<double, milli>(end_time - start_time).count();
-		string plot_time = save.plot_time(static_cast<int>(word.size()), process_time);
-		string plot_tf = save.plot_wordfreq(rnk.getTF());
+		string plot_time = save.plot_time(static_cast<int>(word.size()), process_time,bm_path.string());
+		string plot_tf = save.plot_wordfreq(rnk.getTF(), bm_path.string());
 		cout << plot_time << endl;
 		cout << plot_tf << endl;
 		cout << "\nEnter 1 to continue or other to quit";
