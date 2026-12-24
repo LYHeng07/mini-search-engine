@@ -1,0 +1,9 @@
+# Mini Search Engine - Python Dependencies
+# Standard library modules (tkinter, csv, subprocess, pathlib, threading, etc.)
+# are built into Python and do not need to be listed here.
+
+# Embedded charts in desktop_app/app.py and standalone plots in python/visualize.py
+matplotlib>=3.10
+
+# Used by the standalone python/visualize.py script (optional for desktop_app)
+pandas>=2.2

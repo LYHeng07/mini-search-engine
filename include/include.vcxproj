@@ -102,6 +102,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -126,7 +127,6 @@
     <ClInclude Include="benchmark_rec.h" />
     <ClInclude Include="document.h" />
     <ClInclude Include="filereader.h" />
-    <ClInclude Include="findpath.h" />
     <ClInclude Include="inverted_text.h" />
     <ClInclude Include="search_ranking.h" />
     <ClInclude Include="tokenizer.h" />

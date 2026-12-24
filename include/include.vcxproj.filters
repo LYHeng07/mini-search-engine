@@ -33,8 +33,5 @@
     <ClInclude Include="benchmark_rec.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="findpath.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
   </ItemGroup>
 </Project>
